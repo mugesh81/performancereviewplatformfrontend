@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import EmployeeList from './EmployeeList';
+// import EmployeeList from './EmployeeList'; ❌ Removed to prevent build error
 import TemplateList from './TemplateList';
 import ReviewForm from './ReviewForm';
 import ReviewList from './ReviewList';
@@ -42,23 +42,23 @@ function AdminDashboard() {
           <button onClick={handleLogout} className="logout-btn">Logout</button>
         </div>
       </header>
-      
-      <div className="dashboard-section">
+
+      {/* <div className="dashboard-section">
         <EmployeeList employees={employees} setEmployees={setEmployees} />
-      </div>
-      
+      </div> */}
+
       <div className="dashboard-section">
         <TemplateList templates={templates} setTemplates={setTemplates} />
       </div>
-      
+
       <div className="dashboard-section">
         <ReviewForm employees={employees} templates={templates} />
       </div>
-      
+
       <div className="dashboard-section">
         <ReviewList />
       </div>
-      
+
       {/* Test Navigation Button */}
       <div className="dashboard-section">
         <button onClick={() => navigate('/employee')} className="test-btn">
